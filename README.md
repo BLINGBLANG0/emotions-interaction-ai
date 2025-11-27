@@ -18,12 +18,12 @@ This repository contains code and resources to build an emotion-interaction or e
 1. Clone or download the repository  
    ```bash
    git clone https://github.com/BLINGBLANG0/emotions-interaction-ai.git
-Install dependencies
+-Install dependencies:
 
-bash
-Copier le code
 # e.g. for Python
+```bash
 pip install -r requirements.txt
+```
 Configure input source (text / voice / video / webcam / file) depending on your design
 
 Run the main script / application
@@ -31,7 +31,9 @@ Run the main script / application
 bash
 Copier le code
 # Example (adjust to your project structure)
+```bash
 python main.py
+```
 Interact with the system — input your data (text / voice / image) and observe the emotion recognition / interaction result
 
 📂 Project Structure (high-level)
