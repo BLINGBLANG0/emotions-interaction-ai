@@ -2,9 +2,9 @@ import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, DistilBertTokenizerFast, DistilBertForSequenceClassification
 import numpy as np
 
-# -----------------------------
+
 # Load fine-tuned DistilBERT (emotion detector)
-# -----------------------------
+
 distilbert_model_path = "./fine_tuned_goemotions"  # Your fine-tuned model path
 distilbert_model = DistilBertForSequenceClassification.from_pretrained(distilbert_model_path)
 distilbert_tokenizer = DistilBertTokenizerFast.from_pretrained("distilbert-base-uncased")
@@ -14,17 +14,17 @@ id2label = distilbert_model.config.id2label  # label mapping
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 distilbert_model.to(device)
 
-# -----------------------------
+
 # Load fine-tuned GPT-2 (dialogue generator)
-# -----------------------------
+
 gpt_model_path = "./fine_tuned_gpt2"
 gpt_tokenizer = AutoTokenizer.from_pretrained(gpt_model_path)
 gpt_tokenizer.pad_token = gpt_tokenizer.eos_token
 gpt_model = AutoModelForCausalLM.from_pretrained(gpt_model_path).to(device)
 
-# -----------------------------
+
 # Conversation history
-# -----------------------------
+
 conversation_history = []
 
 def chat_emotion(user_input, emotion):
@@ -63,9 +63,9 @@ def chat_emotion(user_input, emotion):
 
     return reply
 
-# -----------------------------
+
 # Integration loop
-# -----------------------------
+
 while True:
     user_input = input("You: ")
     if user_input.lower() == "quit":
